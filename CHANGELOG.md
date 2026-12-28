@@ -9,6 +9,15 @@ Types of changes
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 
+## 8.0.0
+### Changed
+- BREAKING: Updated FHIR dependencies to `^0.19.0` for compatibility with the latest FHIR R4 library. Thanks [@kstrathdee-evoleen](https://github.com/kstrathdee-evoleen) for [PR-31](https://github.com/luis901101/fhir_questionnaire/pull/31)
+- BREAKING: A resource's `id` is now a `FhirId` and `FhirExtension.url` a `FhirUri`, so code that builds them with `FhirString` must switch to the new types.
+- BREAKING: Loading a `Questionnaire` or `QuestionnaireResponse` with an invalid date, a `date` that includes a time, or a `dateTime` whose time has no seconds now throws an error.
+- BREAKING: Passing more than one value for the same choice element, such as `valueString` and `valueInteger` in a `QuestionnaireResponseAnswer`, now throws an `ArgumentError`.
+- Updated `material_ui` dependency to version `1.14.0`.
+- Updated `hand_signature` dependency to version `3.1.0+2`.
+
 ## 7.0.0
 This release lets an app or an AI agent read and fill a rendered form from code with `QuestionnaireFormController`, so the agent can guide a user through a Questionnaire while they watch each answer appear and can change it. If you subclass `QuestionnaireController` or the item views, check the breaking changes below.
 
