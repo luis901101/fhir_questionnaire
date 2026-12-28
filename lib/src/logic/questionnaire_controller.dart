@@ -640,7 +640,7 @@ class QuestionnaireController {
     final whoSigns = whoSignsProvider?.call()?.reference ?? Reference();
     final signsOnBehalfOf = signsOnBehalfOfProvider?.call()?.reference;
     return FhirExtension(
-      url: FhirString(FhirConstants.responseSignatureExtensionUrl),
+      url: FhirUri(FhirConstants.responseSignatureExtensionUrl),
       valueSignature: Signature(
         type: (type == null || type.isEmpty)
             ? [

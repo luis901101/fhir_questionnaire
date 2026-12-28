@@ -78,6 +78,8 @@ void main() {
         questionnaire.signatureTypeCoding?.first.code?.valueString,
         '1.2.840.10065.1.12.1.1',
       );
+      expect(questionnaire.id, isA<FhirId>());
+      expect(questionnaire.extension_!.first.url, isA<FhirUri>());
     });
 
     test('item (group) level signature is detected with its own coding', () {
@@ -115,6 +117,7 @@ void main() {
         ];
         final ext = controller.buildSignatureExtension(fakePng, type: coding);
 
+        expect(ext.url, isA<FhirUri>());
         expect(
           ext.url.valueString,
           'http://hl7.org/fhir/StructureDefinition/questionnaireresponse-signature',
@@ -168,6 +171,7 @@ void main() {
       final sigExt = groupResponse.extension_!.firstWhere(
         (e) => e.url.valueString == 'http://hl7.org/fhir/StructureDefinition/questionnaireresponse-signature',
       );
+      expect(sigExt.url, isA<FhirUri>());
       expect(
         sigExt.valueSignature?.type.first.code?.valueString,
         '1.2.840.10065.1.12.1.7',

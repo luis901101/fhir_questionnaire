@@ -310,6 +310,14 @@ void main() {
         ),
         hasLength(1),
       );
+      expect(
+        item.extension_
+            ?.firstWhere(
+              (e) => e.url.valueString?.endsWith('-signature') ?? false,
+            )
+            .url,
+        isA<FhirUri>(),
+      );
     });
   });
 }

@@ -306,6 +306,7 @@ void main() {
         final groupResponse = _responseItemOf(response, 'consent-group');
 
         expect(groupResponse.extension_, hasLength(1));
+        expect(groupResponse.extension_!.single.url, isA<FhirUri>());
         expect(
           groupResponse.extension_!.single.url.valueString,
           FhirConstants.responseSignatureExtensionUrl,
